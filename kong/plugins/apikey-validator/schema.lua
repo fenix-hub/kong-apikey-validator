@@ -14,6 +14,7 @@ local schema = {
         -- The 'config' record is the custom part of the plugin schema
         type = "record",
         fields = {
+          { pbm_version = { type = "string", required = true, default = "IT-PMS", match = "^[^\r\n%z]+$" }, },
           { validation_method = { type = "string", default = "POST", one_of = { "POST", "GET", }, }, },
           { validation_url = typedefs.url({ required = true }) },
           { validation_path = { type = "string" }, },

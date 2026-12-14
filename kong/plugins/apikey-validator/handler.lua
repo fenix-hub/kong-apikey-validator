@@ -84,6 +84,7 @@ function ApikeyValidator:access(conf)
   -- [validation phase]
 
   local body = { apiKey = apikey, serviceId = service_id }
+  local pbm_version = conf.pbm_version or "IT-PMS"
 
   local httpc = http.new()
   httpc:set_timeouts(5000, 10000, 10000)
@@ -96,6 +97,7 @@ function ApikeyValidator:access(conf)
     headers = {
       ["User-Agent"] = "apikey-validator/" .. ApikeyValidator.VERSION,
       ["Content-Type"] = "application/json",
+      ["pbm-version"] = pbm_version,
     },
   })
 
@@ -143,7 +145,7 @@ function ApikeyValidator:access(conf)
   kong.log("Making APIKey info request.. " .. conf.info_method .. " " .. info_url )
   local response, err = httpc:request_uri(info_url, {
     method = conf.info_method,
-    headers = headers,
+    headers = { ["pbm-version"] = pbm_version },
   })
 
   kong.log(response.body)
@@ -180,7 +182,7 @@ function ApikeyValidator:access(conf)
   kong.log("Making Check limits request.." .. conf.check_method .. " " .. ratelimiting_url)
   local response, err = httpc:request_uri(ratelimiting_url, {
     method = conf.check_method,
-    headers = headers,
+    headers = { ["pbm-version"] = pbm_version },
   })
 
   if response.status == 500 or err then
@@ -238,6 +240,7 @@ function ApikeyValidator:response(conf)
     headers = {
       ["User-Agent"] = "apikey-validator/" .. ApikeyValidator.VERSION,
       ["Content-Type"] = "application/json",
+      ["pbm-version"] = conf.pbm_version or "IT-PMS",
     },
   })
 
