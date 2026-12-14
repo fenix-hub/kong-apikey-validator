@@ -1,7 +1,7 @@
 local plugin_name = "apikey-validator"
 local package_name = "kong-plugin-" .. plugin_name
-local package_version = "1.0.0"
-local rockspec_revision = "1"
+local package_version = "1.0.1"
+local rockspec_revision = "2"
 
 local github_account_name = "fenix-hub"
 local github_repo_name = "kong-apikey-validator"
